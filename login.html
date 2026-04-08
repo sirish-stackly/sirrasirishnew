@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            width: 1000px;
+            max-width: 95%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .illustration {
+            flex: 1.2;
+            background: linear-gradient(to bottom, #6a8bd8, #0b1f4d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .illustration img {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .form-side {
+            flex: 1;
+            background: linear-gradient(to bottom, #6a8bd8, #0b1f4d);
+            padding: 60px 40px;
+            color: white;
+            text-align: center;
+        }
+
+        h2 {
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .logo-box {
+            background: white;
+            color: #1e3c72;
+            padding: 8px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 12px 0;
+            color: white;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-bottom: 1px solid #f39c12;
+        }
+
+        .input-group span {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+
+        .error-text {
+            color: #ff6b6b;
+            font-size: 0.75rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .input-error {
+            border-bottom: 1px solid #ff4d4d !important;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #4facfe;
+            border: none;
+            border-radius: 25px;
+            color: black;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-footer {
+            margin-top: 20px;
+        }
+
+        .login-footer a {
+            color: #ffcc00;
+            font-size: 0.85rem;
+        }
+
+        .footer-text {
+            margin-top: 25px;
+        }
+
+        @media (max-width: 800px) {
+            .illustration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="illustration">
+            <img src="https://img.freepik.com/free-vector/privacy-policy-concept-illustration_114360-7853.jpg">
+        </div>
+
+        <div class="form-side">
+            <h2>LOGIN</h2>
+            <div class="logo-box">STACKLY</div>
+
+            <form id="authForm">
+
+                <div class="input-group">
+                    <input type="text" id="loginIdentifier" placeholder="Email or 10-digit Phone">
+                    <div id="idError" class="error-text">Enter Email or Mobile Number</div>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="Password">
+                    <span onclick="togglePassword(this)">👁️</span>
+                    <div id="passError" class="error-text">Enter Password</div>
+                </div>
+
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+
+            <div class="login-footer">
+                <a href="recover.html">Forgot Your Password?</a>
+            </div>
+
+            <p class="footer-text">
+                Don't have an account?
+                <a href="signup.html" style="color:#ffcc00;font-weight:bold;">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('authForm');
+        const identifier = document.getElementById('loginIdentifier');
+        const password = document.getElementById('loginPassword');
+        const idError = document.getElementById('idError');
+        const passError = document.getElementById('passError');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            let isValid = true;
+            // Empty validation with POPUP
+            if (identifier.value.trim() === "" && password.value === "") {
+                alert("Enter Email / Mobile Number and Password!");
+                return;
+            }
+
+            if (identifier.value.trim() === "") {
+                alert("Enter Email or Mobile Number!");
+                return;
+            }
+
+            if (password.value === "") {
+                alert("Enter Password!");
+                return;
+            }
+
+            // Reset
+            idError.style.display = 'none';
+            passError.style.display = 'none';
+            identifier.classList.remove('input-error');
+            password.classList.remove('input-error');
+
+            // Existing logic
+            const savedEmail = localStorage.getItem('storedEmail');
+            const savedPhone = localStorage.getItem('storedPhone');
+            const savedPassword = localStorage.getItem('storedPassword');
+
+            let isMatch = false;
+
+            if (identifier.value.includes("@")) {
+                if (identifier.value.toLowerCase() === savedEmail) {
+                    isMatch = true;
+                }
+            } else {
+                if (identifier.value === savedPhone) {
+                    isMatch = true;
+                }
+            }
+
+            if (!isMatch) {
+                idError.textContent = "User not found!";
+                idError.style.display = 'block';
+                identifier.classList.add('input-error');
+                return;
+            }
+
+            if (password.value !== savedPassword) {
+                passError.textContent = "Incorrect Password!";
+                passError.style.display = 'block';
+                password.classList.add('input-error');
+                return;
+            }
+
+            alert("Login Successful!");
+            window.location.href = "dashboard.html";
+        });
+
+        function togglePassword(element) {
+            const field = element.previousElementSibling;
+            field.type = field.type === "password" ? "text" : "password";
+        }
+
+        // Remove error while typing
+        identifier.addEventListener('input', () => {
+            idError.style.display = 'none';
+            identifier.classList.remove('input-error');
+        });
+
+        password.addEventListener('input', () => {
+            passError.style.display = 'none';
+            password.classList.remove('input-error');
+        });
+    </script>
+
+</body>
+
+</html>
